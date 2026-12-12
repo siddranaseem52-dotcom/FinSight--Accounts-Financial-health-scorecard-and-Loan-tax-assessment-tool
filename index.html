@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="FinSight — document-led business financial health and financing assessment">
+<title>FinSight | Business Financial Intelligence</title>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="#" aria-label="FinSight home">
+    <span class="brand-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#735BFF"/><stop offset="1" stop-color="#18C7B4"/></linearGradient></defs><path d="M32 4 55 14v17c0 15-9 25-23 30C18 56 9 46 9 31V14L32 4Z" fill="url(#lg)"/><path d="M21 23h23M21 31h16M21 39h10" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="m34 43 5 5 9-11" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span><b>FinSight</b><small>BUSINESS INTELLIGENCE</small></span>
+  </a>
+  <div class="nav-caption">WORKSPACE</div>
+  <nav>
+    <button class="nav-btn active" data-tab="overview"><span>◫</span> Overview</button>
+    <button class="nav-btn" data-tab="documents"><span>▤</span> Reports & Analysis</button>
+    <button class="nav-btn" data-tab="loans"><span>✦</span> Tax & Loan Assessment</button>
+    <button class="nav-btn" data-tab="bank"><span>▧</span> Bank Statement OCR</button>
+  </nav>
+  <div class="side-bottom"><div class="privacy"><span>⌑</span><div><b>Private browser session</b><small>PDFs are processed locally</small></div></div><div class="side-note">FinSight · Evidence-led assessment</div></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow">YOUR BUSINESS, MADE CLEARER</div><h1 id="page-title">Business Financial Overview</h1></div><div class="top-right"><span class="live-dot"></span><span>Local workspace</span><button class="help" id="help">?</button></div></header>
+
+<section class="page active" id="page-overview">
+  <div class="hero">
+    <div class="hero-copy"><span class="pill white-pill">DOCUMENT-LED FINANCIAL INTELLIGENCE</span><h2>One company.<br><em>A clearer financial picture.</em></h2><p>Enter the company name and upload whatever financial PDFs you have. FinSight identifies the documents, extracts available figures and calculates the assessment automatically.</p><button class="btn btn-white" data-jump="documents">Add financial reports <b>→</b></button></div>
+    <div class="hero-visual"><div class="halo h1"></div><div class="halo h2"></div><div class="glass-card"><div class="glass-head"><span>FINANCIAL SNAPSHOT</span><span class="spark">✦</span></div><div class="bars"><i style="height:35%"></i><i style="height:52%"></i><i style="height:45%"></i><i style="height:70%"></i><i style="height:62%"></i><i style="height:91%"></i></div><div class="glass-foot"><span>Report-based analysis</span><b>↗</b></div></div><div class="float-tag tag-one">✓ Multi-PDF</div><div class="float-tag tag-two">PKR · SME</div></div>
+  </div>
+  <div class="section-title"><div><h3>Financial health snapshot</h3><p>Calculated only from figures successfully extracted from your uploaded documents.</p></div><span class="subtle-pill" id="overall-state">Waiting for reports</span></div>
+  <div class="metrics">
+    <article class="metric"><div class="metric-label">Financial health</div><div class="metric-value" id="health-score">—<small>/100</small></div><div class="metric-foot" id="health-note">Insufficient evidence</div><div class="mini-track"><i id="health-bar"></i></div></article>
+    <article class="metric"><div class="metric-label">Latest annual revenue</div><div class="metric-value compact" id="revenue-value">—</div><div class="metric-foot" id="revenue-period">Not extracted</div></article>
+    <article class="metric"><div class="metric-label">Business size</div><div class="metric-value compact" id="business-size">—</div><div class="metric-foot">Based on reported annual turnover</div></article>
+    <article class="metric"><div class="metric-label">Documents analysed</div><div class="metric-value" id="doc-count">0</div><div class="metric-foot" id="doc-count-note">Upload financial PDFs</div></article>
+  </div>
+  <div class="grid-two">
+    <article class="panel"><div class="panel-head"><div><h3>Financial indicators</h3><p>Calculated when source figures are available.</p></div><span class="panel-icon purple">▥</span></div><div id="indicator-list" class="indicator-list"><div class="empty-state">Upload reports to calculate profitability, liquidity, leverage and cash-flow indicators.</div></div></article>
+    <article class="panel insight"><div class="insight-orb">✦</div><h3>Evidence before conclusions</h3><p>Every extracted figure is linked to its PDF and page. Missing bank, tax or borrower-specific information is shown as unavailable—not guessed.</p><button class="link-btn" data-jump="loans">View tax & loan assessment →</button></article>
+  </div>
+
+  <div class="section-title"><div><h3>Colorful financial graphs</h3><p>Shown with illustrative figures until your reports contain the matching numbers.</p></div><span class="subtle-pill">VISUAL ANALYSIS</span></div>
+  <div class="charts-grid">
+    <article class="panel chart-panel"><div class="panel-head"><div><h3>1. Revenue vs Profit</h3><p id="chart-bar-sub"></p></div><span class="chart-badge" id="chart-bar-badge"></span></div><div id="chart-bar"></div><p class="chart-why">Compares revenue with each profit level — it shows whether the business keeps enough profit from its sales.</p></article>
+    <article class="panel chart-panel"><div class="panel-head"><div><h3>2. Cash Flow</h3><p id="chart-line-sub"></p></div><span class="chart-badge" id="chart-line-badge"></span></div><div id="chart-line"></div><p class="chart-why">Shows how operating cash changes — rising or falling cash generation and any negative cash-flow periods.</p></article>
+    <article class="panel chart-panel"><div class="panel-head"><div><h3>3. Assets vs Liabilities</h3><p id="chart-donut-sub"></p></div><span class="chart-badge" id="chart-donut-badge"></span></div><div id="chart-donut" class="donut-wrap"></div><p class="chart-why">Shows how the company finances its assets — through borrowing (liabilities) or owners' funds (equity).</p></article>
+    <article class="panel chart-panel"><div class="panel-head"><div><h3>Business size classification</h3><p>Based on extracted annual turnover; useful for preliminary SME financing screening.</p></div><span class="panel-icon orange">◧</span></div><div class="tiers" id="size-tiers"></div><p class="chart-why" id="size-note"></p></article>
+  </div>
+
+  <div class="section-title"><div><h3>Financial ratios</h3><p>Calculated from extracted figures; shown as unavailable when an input is missing.</p></div></div>
+  <div class="panel"><div class="table-wrap"><table><thead><tr><th>Ratio</th><th>Formula</th><th>Purpose</th><th class="num">Your value</th></tr></thead><tbody id="ratio-table"></tbody></table></div></div>
+</section>
+
+<section class="page" id="page-documents">
+  <div class="page-intro"><div><div class="eyebrow">01 · DOCUMENT INTELLIGENCE</div><h2>Reports & Analysis</h2><p>Upload any combination of annual reports, interim statements, balance sheets, income statements, cash-flow statements, bank statements or FBR returns.</p></div><span class="privacy-pill">⌑ Files stay in this browser</span></div>
+  <div class="company-strip report-company-strip"><div><label for="companyName">ENTER COMPANY NAME</label><input id="companyName" placeholder="Enter company name" autocomplete="organization"></div><div class="company-hint"><span class="hint-icon">✦</span><span><b>Company identification</b><small>Enter the company name first, then upload its financial reports below.</small></span></div></div>
+  <div class="upload-panel">
+    <div class="upload-title"><div class="upload-symbol">↑</div><div><h3>Upload financial PDFs</h3><p>Multiple files are supported. No need to decide which document goes in which box.</p></div></div>
+    <label class="dropzone" id="dropzone"><input id="pdfFiles" type="file" accept=".pdf,application/pdf" multiple><span class="upload-cloud">⇧</span><b>Choose PDFs or drag and drop them here</b><small>PDF files · Multiple documents · 25 MB per file</small><span class="btn btn-primary">Choose financial reports</span></label>
+    <div class="upload-progress" id="progress-wrap" hidden><div class="progress-top"><b id="progress-label">Reading documents…</b><span id="progress-percent">0%</span></div><div class="progress-line"><i id="progress-bar"></i></div></div>
+    <div class="file-list" id="file-list"><div class="empty-files">No reports added yet.</div></div>
+  </div>
+  <div class="section-title"><div><h3>Extracted financial evidence</h3><p>Values below are read-only. FinSight will not ask you to type or correct figures.</p></div><span class="subtle-pill">AUTO-EXTRACT</span></div>
+  <div class="panel"><div class="table-wrap"><table><thead><tr><th>Financial item</th><th>Extracted value</th><th>Reporting period</th><th>Source evidence</th></tr></thead><tbody id="evidence-table"><tr><td colspan="4" class="empty-cell">Upload PDFs to see extracted evidence.</td></tr></tbody></table></div></div>
+  <div class="notice"><b>Extraction note:</b> PDF layouts vary. FinSight uses text extraction and OCR fallback, then applies label-based financial parsing. Figures with uncertain context are excluded from calculations and marked unavailable.</div>
+</section>
+
+<section class="page" id="page-loans">
+  <div class="page-intro"><div><div class="eyebrow">02 · COMPLIANCE & FINANCING</div><h2>Tax & Loan Assessment</h2><p>Tax evidence and preliminary loan screening based on uploaded reports.</p></div><span class="subtle-pill">DOCUMENT-BASED</span></div>
+  <div class="assessment-grid">
+    <article class="panel"><div class="panel-head"><div><h3>1. Tax Assessment</h3><p>FBR IRIS and tax compliance evidence.</p></div><span class="panel-icon teal">✓</span></div><div id="tax-checks" class="check-list"><div class="empty-state">Upload documents to assess available tax evidence.</div></div><div class="tax-reconcile" id="tax-reconcile"><b>Tax vs. bank deposits</b><small>Declared turnover and bank credits will be compared when both are extracted.</small></div></article>
+    <article class="panel"><div class="panel-head"><div><h3>2. Loan Assessment</h3><p>Preliminary SBP SME screening, not a lender decision.</p></div><span class="panel-icon orange">✦</span></div>
+      <div class="loan-inputs"><label for="loanPurpose">LOAN PURPOSE</label><textarea id="loanPurpose" rows="2" placeholder="Enter the purpose for which the company needs financing..."></textarea>
+      <label for="requestedLoan">REQUESTED LOAN AMOUNT (PKR)</label><input id="requestedLoan" type="number" min="0" step="1000" placeholder="Enter requested amount">
+      <label for="businessStartDate">BUSINESS START / INCORPORATION DATE</label><input id="businessStartDate" type="date">
+      <label for="womenOwned">WOMEN-OWNED BUSINESS</label><select id="womenOwned"><option value="">Cannot determine / not supplied</option><option value="yes">Yes</option><option value="no">No</option></select>
+      <small>Optional details improve screening. Unknown fields remain undetermined.</small></div>
+      <div class="loan-summary" id="loan-summary"><div class="empty-state">Upload reports to calculate preliminary financing indicators.</div></div>
+    </article>
+  </div>
+  <div class="panel scheme-panel"><div class="panel-head"><div><h3>Pakistan Loan & SBP Scheme Matcher</h3><p>Indicative screening; confirm current availability and lender criteria.</p></div><span class="panel-icon purple">⌁</span></div><div id="scheme-results" class="scheme-list"><div class="empty-state">Upload reports and provide optional loan details.</div></div></div>
+  <div class="panel missing-panel"><div class="panel-head"><div><h3>Information still needed</h3><p>Evidence gaps and typical lender requirements.</p></div></div><div id="missing-list" class="missing-list"><span class="empty-state">Missing evidence will appear here.</span></div></div>
+  <div class="report-actions"><button class="btn btn-primary" id="download-report" disabled>Download colorful PDF report ↓</button><button class="btn btn-ghost" id="download-text" disabled>Text version</button><button class="btn btn-ghost" id="reset">Clear workspace</button></div>
+</section>
+<section class="page" id="page-bank">
+  <div class="page-intro"><div><div class="eyebrow">03 · BANK DOCUMENT INTELLIGENCE</div><h2>Smart Bank-Statement OCR</h2><p>Upload HBL, Meezan Bank, UBL or other Pakistani bank statement PDFs for best-effort extraction and basic arithmetic checks.</p></div><span class="subtle-pill">BROWSER-BASED</span></div>
+  <div class="upload-panel"><div class="upload-title"><div class="upload-symbol">▧</div><div><h3>Upload bank statement PDFs</h3><p>Digital and scanned PDFs supported; multiple files can be selected.</p></div></div>
+  <label class="dropzone" id="bank-dropzone"><input id="bankFiles" type="file" accept=".pdf,application/pdf" multiple><span class="upload-cloud">⇧</span><b>Choose bank statements or drag and drop them here</b><small>HBL · Meezan Bank · UBL · Other banks · 25 MB per file</small><span class="btn btn-primary">Choose bank statements</span></label>
+  <div class="upload-progress" id="bank-progress-wrap" hidden><div class="progress-top"><b id="bank-progress-label">Reading statement…</b><span id="bank-progress-percent">0%</span></div><div class="progress-line"><i id="bank-progress-bar"></i></div></div>
+  <div class="bank-results" id="bank-results"><div class="empty-state">No bank statements analysed yet.</div></div></div>
+  <div class="notice"><b>Important:</b> Prototype OCR and arithmetic checks only. It does not yet deskew images, authenticate bank PDFs, detect tampering or guarantee transaction-level accuracy. Verify results against original statements.</div>
+</section>
+<footer>FinSight · Financial Intelligence <span>Prototype only · Not a credit decision, tax verification or official SBP eligibility confirmation</span></footer>
+</main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="modal" id="help-modal"><div class="modal-card"><button class="modal-close" id="close-help">×</button><h3>How FinSight works</h3><p>Enter a company name and upload any financial PDFs. The app extracts available data in your browser and calculates ratios where enough reliable inputs exist.</p><ul><li>No manual financial amount entry.</li><li>Company financial reports do not prove bank transactions or FBR submission.</li><li>e-CIB, collateral, ownership and loan purpose cannot be inferred from ordinary financial statements.</li><li>Loan matches are indicative and must be checked against current official scheme rules and lender requirements.</li></ul><button class="btn btn-primary" id="close-help-2">Understood</button></div></div>
+<script src="app.js"></script>
+</body></html>
